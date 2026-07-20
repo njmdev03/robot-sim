@@ -3,7 +3,7 @@
 #include "SDL3/SDL_rect.h"
 // #include "SDL3/SDL_stdinc.h"
 #include "SDL3/SDL_timer.h"
-#include "differential.hpp"
+// #include "differential.hpp"
 #include "holonomic.hpp"
 #include <SDL3_ttf/SDL_ttf.h>
 #include <SDL3/SDL.h>
@@ -53,14 +53,16 @@ int main() {
 
     // Create Simulator
     HolonomicChassis hChassis = {};
-    DifferentialChassis dChassis = {10, {0, 0}};
+    // DifferentialChassis dChassis = {10, {0, 0}};
 
     enum struct ChassisTypes {
-        Holonomic = "Holonomic",
-        Differnetial = "Differential"
+        Holonomic,
+        Differenetial
     };
 
-    ChassisTypes chassis[] = {Holonomic, Differnetial};
+    // std::string chassisNames[] = {"Holonomic", "Differential"};
+
+    // ChassisTypes chassis[] = {ChassisTypes::Holonomic, ChassisTypes::Differenetial};
 
     int currentChassisIndex = 0;
 
@@ -128,9 +130,9 @@ int main() {
             currentChassisIndex--;
         }
 
-        if (currentChassisIndex < 0 || currentChassisIndex > std::size(chassis)) {
-            currentChassisIndex %= std::size(chassis);
-        }
+        // if (currentChassisIndex < 0 || currentChassisIndex > std::size(chassis)) {
+        //     currentChassisIndex %= std::size(chassis);
+        // }
 
         // Process player movements
         // if (im.is_pressed(Input::Left)) {

@@ -2,10 +2,6 @@ cmake_minimum_required(VERSION 3.20)
 
 project(SimUI LANGUAGES CXX)
 
-set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
-set(CMAKE_CXX_STANDARD 20)
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
-
 set(SDL3_DIR "${CMAKE_SOURCE_DIR}/external/SDL3/cmake")
 find_package(SDL3 REQUIRED)
 
@@ -20,6 +16,10 @@ add_executable(
     src/SDLInput.cpp
     # src/desktop/SDLOverlay.cpp
 )
+
+add_executable(SimUI::SimUI ALIAS SimUI)
+
+find_package(Simulator REQUIRED)
 
 target_include_directories(
     SimUI
@@ -36,9 +36,35 @@ target_link_libraries(
     Math::Math
 )
 
+# Copy DLLs to exe level
 add_custom_command(TARGET SimUI POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_if_different
         $<TARGET_RUNTIME_DLLS:SimUI>
         $<TARGET_FILE_DIR:SimUI>
     COMMAND_EXPAND_LISTS
 )
+
+# Add tests
+enable_testing()
+
+find_package(Threads REQUIRED)
+
+add_executable(tests tests/test.cpp)
+
+target_link_libraries(
+  tests
+  PRIVATE
+  GTest::gtest_main
+  Threads::Threads
+)
+
+include(GoogleTest)
+
+add_custom_command(TARGET tests POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        $<TARGET_RUNTIME_DLLS:tests>
+        $<TARGET_FILE_DIR:tests>
+    COMMAND_EXPAND_LISTS
+)
+
+gtest_discover_tests(tests)
