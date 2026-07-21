@@ -19,5 +19,3 @@ target_link_libraries(
     Simulator
     PUBLIC Math::Math
 )
-
-copy_runtime_dependencies(Simulator)

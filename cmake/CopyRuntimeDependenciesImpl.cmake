@@ -1,61 +1,82 @@
-# Copy DLLs required by an executable.
-
 set(DLLS)
 
-# Copy CMake-known runtime DLLs
-foreach(dll IN LISTS known_dlls)
-    if(EXISTS "${dll}")
-        list(APPEND DLLS "${dll}")
-    endif()
-endforeach()
-
-# Discover imported DLLs using objdump
-get_filename_component(compiler_dir "${compiler_bin}" DIRECTORY)
-
+# Get imported DLL names from executable
 execute_process(
-    COMMAND objdump -p "${target_file}"
+    COMMAND "objdump"
+        -p
+        "${target_file}"
+
     OUTPUT_VARIABLE objdump_output
-    ERROR_QUIET
 )
 
 string(REGEX MATCHALL
-    "DLL Name: ([^\r\n]+)"
+    "DLL Name: [^\r\n]+"
     imported_dlls
     "${objdump_output}"
 )
 
+# Search locations
+set(search_paths
+    "${compiler_bin}"
+)
+
+# message("Imported DLLs:")
+# foreach(line IN LISTS imported_dlls)
+#     message("  ${line}")
+# endforeach()
+
+# message("Search paths:")
+# foreach(path IN LISTS search_paths)
+#     message("  ${path}")
+# endforeach()
+
 foreach(line IN LISTS imported_dlls)
 
-    string(REGEX REPLACE
+    string(REPLACE
         "DLL Name: "
         ""
-        dll_name
+        dll
         "${line}"
     )
 
     # Ignore Windows system DLLs
-    if(dll_name MATCHES "^(api-ms-|ext-ms-|kernel32|user32|advapi32|shell32|ole32|oleaut32)")
+    if(dll MATCHES
+        "^(api-ms-|ext-ms-|KERNEL32|USER32|ADVAPI32|SHELL32|OLE32)")
         continue()
     endif()
 
-    # Search the compiler bin directory
-    set(candidate "${compiler_bin}/${dll_name}")
+    message("Searching for ${dll}")
 
-    if(EXISTS "${candidate}")
-        list(APPEND DLLS "${candidate}")
-    endif()
+    foreach(path IN LISTS search_paths)
+        message("  checking ${path}/${dll}")
+
+        if(EXISTS "${path}/${dll}")
+            message("FOUND ${path}/${dll}")
+        endif()
+    endforeach()
+
+    foreach(path IN LISTS search_paths)
+
+        if(EXISTS "${path}/${dll}")
+
+            list(APPEND DLLS "${path}/${dll}")
+            break()
+
+        endif()
+
+    endforeach()
 
 endforeach()
 
-# Remove duplicates
 list(REMOVE_DUPLICATES DLLS)
 
-# Copy everything found
 if(DLLS)
+
     execute_process(
         COMMAND ${CMAKE_COMMAND}
             -E copy_if_different
             ${DLLS}
             "${target_dir}"
     )
+
 endif()

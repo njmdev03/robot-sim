@@ -2,46 +2,45 @@ cmake_minimum_required(VERSION 3.14)
 
 project(SimUI LANGUAGES CXX)
 
-# set(SDL3_DIR "${CMAKE_SOURCE_DIR}/external/SDL3/cmake")
-# find_package(SDL3 REQUIRED)
+set(SDL3_DIR "${CMAKE_SOURCE_DIR}/external/SDL3/cmake")
+find_package(SDL3 REQUIRED)
 
-# set(SDL3_ttf_DIR "${CMAKE_SOURCE_DIR}/external/SDL3_ttf/cmake")
-# find_package(SDL3_ttf REQUIRED)
+set(SDL3_ttf_DIR "${CMAKE_SOURCE_DIR}/external/SDL3_ttf/cmake")
+find_package(SDL3_ttf REQUIRED)
 
-# add_executable(
-#     SimUI
-#     src/main.cpp
-#     src/Inputmanager.cpp
-#     src/Graphics.cpp
-#     src/SDLInput.cpp
-#     # src/desktop/SDLOverlay.cpp
-# )
+add_executable(
+    SimUI
+    src/main.cpp
+    src/Inputmanager.cpp
+    src/Graphics.cpp
+    src/SDLInput.cpp
+    # src/desktop/SDLOverlay.cpp
+)
 
-# add_executable(SimUI::SimUI ALIAS SimUI)
+add_executable(SimUI::SimUI ALIAS SimUI)
 
-# find_package(Simulator REQUIRED)
+find_package(Simulator REQUIRED)
 
-# target_include_directories(
-#     SimUI
-#     PRIVATE
-#     include
-# )
+target_include_directories(
+    SimUI
+    PRIVATE
+    include
+)
 
-# target_link_libraries(
-#     SimUI
-#     PRIVATE
-#     SDL3::SDL3
-#     SDL3_ttf::SDL3_ttf
-#     Simulator::Simulator
-#     Math::Math
-# )
+target_link_libraries(
+    SimUI
+    PRIVATE
+    SDL3::SDL3
+    SDL3_ttf::SDL3_ttf
+    Simulator::Simulator
+    Math::Math
+)
 
 # Copy DLLs to exe level
-# copy_runtime_dependencies(SimUI)
+copy_runtime_dependencies(SimUI)
 
 # Add tests
 add_executable(tests tests/test.cpp)
 target_link_libraries(tests PRIVATE Catch2::Catch2WithMain)
 
 copy_runtime_dependencies(tests)
-# install_runtime_dependencies(tests)
