@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.13)
+cmake_minimum_required(VERSION 3.14)
 
 project(Simulator CXX)
 
@@ -9,11 +9,11 @@ add_library(Simulator
 
 add_library(Simulator::Simulator ALIAS Simulator)
 
-find_package(Math REQUIRED)
-
 target_include_directories(Simulator
     PUBLIC include
 )
+
+find_package(Math REQUIRED)
 
 target_link_libraries(
     Simulator
