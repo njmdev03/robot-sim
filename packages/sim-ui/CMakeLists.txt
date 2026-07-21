@@ -37,13 +37,11 @@ project(SimUI LANGUAGES CXX)
 # )
 
 # Copy DLLs to exe level
-# add_custom_command(TARGET SimUI POST_BUILD
-#     COMMAND ${CMAKE_COMMAND} -E copy_if_different
-#         $<TARGET_RUNTIME_DLLS:SimUI>
-#         $<TARGET_FILE_DIR:SimUI>
-#     COMMAND_EXPAND_LISTS
-# )
+# copy_runtime_dependencies(SimUI)
 
 # Add tests
 add_executable(tests tests/test.cpp)
 target_link_libraries(tests PRIVATE Catch2::Catch2WithMain)
+
+copy_runtime_dependencies(tests)
+# install_runtime_dependencies(tests)
