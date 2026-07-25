@@ -39,6 +39,13 @@ target_link_libraries(
 # Copy DLLs to exe level
 copy_runtime_dependencies(SimUI)
 
+add_custom_command(TARGET ${target} POST_BUILD
+                COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                    $<TARGET_RUNTIME_DLLS:${target}>
+                    $<TARGET_FILE_DIR:${target}>
+                COMMAND_EXPAND_LISTS
+            )
+
 # Add tests
 add_executable(tests tests/test.cpp)
 target_link_libraries(tests PRIVATE Catch2::Catch2WithMain)
