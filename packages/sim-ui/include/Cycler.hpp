@@ -1,5 +1,4 @@
-#ifndef CYCLER_HPP_
-#define CYCLER_HPP_
+#pragma once
 
 #include <vector>
 
@@ -15,5 +14,3 @@ struct Cycler {
     void addKey(T key);
     void pop();
 };
-
-#endif

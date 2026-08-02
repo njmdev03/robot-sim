@@ -1,5 +1,4 @@
-#ifndef VECTOR_HPP_
-#define VECTOR_HPP_
+#pragma once
 
 template <typename T>
 struct Vector2 {
@@ -8,5 +7,3 @@ struct Vector2 {
 
     Vector2 (T x, T y) : x(x), y(y) {}
 };
-
-#endif

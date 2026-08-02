@@ -1,5 +1,4 @@
-#ifndef DIFFERENTIAL_HPP_
-#define DIFFERENTIAL_HPP_
+#pragma once
 
 #include "pose.hpp"
 #include "vector.hpp"
@@ -30,5 +29,3 @@ struct DifferentialChassis {
 
     void update();
 };
-
-#endif

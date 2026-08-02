@@ -1,5 +1,4 @@
-#ifndef RANGE_HPP_
-#define RANGE_HPP_
+#pragma once
 
 namespace range {
     template<typename T>
@@ -13,5 +12,3 @@ namespace range {
         }
     }
 }
-
-#endif

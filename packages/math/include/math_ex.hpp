@@ -1,5 +1,4 @@
-#ifndef MATH_HPP_
-#define MATH_HPP_
+#pragma once
 
 namespace math_ex {
     template<typename T>
@@ -8,5 +7,3 @@ namespace math_ex {
     template<typename T>
     T to_deg(T rad);
 }
-
-#endif

@@ -1,5 +1,4 @@
-#ifndef HOLONOMIC_HPP_
-#define HOLONOMIC_HPP_
+#pragma once
 
 #include "pose.hpp"
 
@@ -25,5 +24,3 @@ struct HolonomicChassis {
 
     void update();
 };
-
-#endif
