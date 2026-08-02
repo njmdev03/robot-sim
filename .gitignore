@@ -1,7 +1,8 @@
-build
-.cache/
+.cache
 
-external/
-assets/
+build
+out
+
+assets
 
 CMakeUserPresets.json
