@@ -1,11 +1,59 @@
 {
-    "version": 10,
+    "version": 8,
     "configurePresets": [
         {
-            "name": "default",
+            "name": "debug-clang",
+            "displayName": "Debug Clang",
+            "description": "Using compilers: C = clang, CXX = clang++",
             "generator": "Ninja",
-            "binaryDir": "build",
-            "installDir": "out"
+            "binaryDir": "${sourceDir}/out/build/${presetName}",
+            "cacheVariables": {
+                "CMAKE_INSTALL_PREFIX": "${sourceDir}/out/install/${presetName}",
+                "CMAKE_C_COMPILER": "clang",
+                "CMAKE_CXX_COMPILER": "clang++",
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "release-clang",
+            "displayName": "Release Clang",
+            "description": "Using compilers: C = clang, CXX = clang++",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/out/build/${presetName}",
+            "cacheVariables": {
+                "CMAKE_INSTALL_PREFIX": "${sourceDir}/out/install/${presetName}",
+                "CMAKE_C_COMPILER": "clang",
+                "CMAKE_CXX_COMPILER": "clang++",
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "debug-clang",
+            "displayName": "Debug Clang",
+            "description": "",
+            "configurePreset": "debug-clang"
+        },
+        {
+            "name": "release-clang",
+            "displayName": "Release Clang",
+            "description": "",
+            "configurePreset": "release-clang"
+        }
+    ],
+    "testPresets": [
+        {
+            "name": "debug-clang",
+            "description": "",
+            "displayName": "",
+            "configurePreset": "debug-clang"
+        },
+        {
+            "name": "release-clang",
+            "description": "",
+            "displayName": "",
+            "configurePreset": "release-clang"
         }
     ]
 }

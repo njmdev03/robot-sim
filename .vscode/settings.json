@@ -1,6 +1,6 @@
 {
     "clangd.arguments": [
-        "--compile-commands-dir=build"
+        "--compile-commands-dir=${workspaceFolder}/out/build/"
     ],
-    "C_Cpp.intelliSenseEngine": "disabled"
+    "cmake.mergedCompileCommands": "${workspaceFolder}/out/build/compile_commands.json",
 }

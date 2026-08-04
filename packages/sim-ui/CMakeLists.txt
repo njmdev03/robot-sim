@@ -58,6 +58,10 @@ add_custom_command(
 )
 
 # Setup tests
+include(CTest)
+
+enable_testing()
+
 # Catch2 version
 FetchContent_Declare(
     Catch2
@@ -75,6 +79,9 @@ target_link_libraries(catch2_tests PRIVATE Catch2::Catch2WithMain)
 # Used to avoid dependencies on clang std lib dlls
 target_link_options(catch2_tests PRIVATE -static)
 
+include(Catch)
+catch_discover_tests(catch2_tests)
+
 # Google Test version
 FetchContent_Declare(
     googletest
@@ -88,16 +95,8 @@ set(INSTALL_GMOCK OFF CACHE BOOL "" FORCE)
 
 FetchContent_MakeAvailable(googletest)
 
-enable_testing()
-
-add_executable(
-    google_tests
-    tests/google_test.cpp
-)
-target_link_libraries(
-    google_tests
-    GTest::gtest_main
-)
+add_executable(google_tests tests/google_test.cpp)
+target_link_libraries(google_tests GTest::gtest_main)
 
 # Optionally statically link against libraries
 # Used to avoid dependencies on clang std lib dlls
@@ -106,6 +105,7 @@ target_link_options(google_tests PRIVATE -static)
 include(GoogleTest)
 gtest_discover_tests(google_tests)
 
+# Setup tests installation
 install(
     TARGETS SimUI google_tests catch2_tests
     RUNTIME_DEPENDENCIES
