@@ -1,7 +1,5 @@
 project(SimUI LANGUAGES CXX)
 
-include(FetchContent)
-
 FetchContent_Declare(
     SDL3
     URL https://github.com/libsdl-org/SDL/releases/download/release-3.4.12/SDL3-devel-3.4.12-mingw.zip
@@ -58,19 +56,9 @@ add_custom_command(
 )
 
 # Setup tests
-include(CTest)
-
 enable_testing()
 
 # Catch2 version
-FetchContent_Declare(
-    Catch2
-    GIT_REPOSITORY https://github.com/catchorg/Catch2.git
-    GIT_TAG        8b08d4d79514f45f7e4ce2a607ac9c94e920d1bb
-)
-
-FetchContent_MakeAvailable(Catch2)
-
 add_executable(catch2_tests tests/catch2_test.cpp)
 
 target_link_libraries(catch2_tests PRIVATE Catch2::Catch2WithMain)
@@ -79,22 +67,9 @@ target_link_libraries(catch2_tests PRIVATE Catch2::Catch2WithMain)
 # Used to avoid dependencies on clang std lib dlls
 target_link_options(catch2_tests PRIVATE -static)
 
-include(Catch)
 catch_discover_tests(catch2_tests)
 
 # Google Test version
-FetchContent_Declare(
-    googletest
-    URL https://github.com/google/googletest/archive/52eb8108c5bdec04579160ae17225d66034bd723.zip
-)
-# For Windows: Prevent overriding the parent project's compiler/linker settings
-set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
-
-set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)
-set(INSTALL_GMOCK OFF CACHE BOOL "" FORCE)
-
-FetchContent_MakeAvailable(googletest)
-
 add_executable(google_tests tests/google_test.cpp)
 target_link_libraries(google_tests GTest::gtest_main)
 
@@ -102,7 +77,6 @@ target_link_libraries(google_tests GTest::gtest_main)
 # Used to avoid dependencies on clang std lib dlls
 target_link_options(google_tests PRIVATE -static)
 
-include(GoogleTest)
 gtest_discover_tests(google_tests)
 
 # Setup tests installation
