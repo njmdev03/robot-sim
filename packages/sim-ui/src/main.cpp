@@ -50,7 +50,7 @@ int main() {
 
     // Setup input processing
     InputManager im = InputManager();
-    SDLInputManager sim = SDLInputManager();
+    SDLInputManager sdl_im = SDLInputManager();
 
     // Create Simulator
     HolonomicChassis hChassis = {};
@@ -113,13 +113,13 @@ int main() {
             if (event.type == SDL_EVENT_QUIT)
                 running = false;
 
-            sim.process_event(&event);
+            sdl_im.process_event(&event);
         }
 
         // Push state from SDL inputs to input manager
         for (int i = 0; i < to_index(Input::Count); ++i) {
             Input input = static_cast<Input>(i);
-            im.update_input(input, sim.is_pressed(input));
+            im.update_input(input, sdl_im.is_pressed(input));
         }
 
         // Process inputs

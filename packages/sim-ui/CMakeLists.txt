@@ -81,7 +81,7 @@ gtest_discover_tests(google_tests)
 
 # Setup tests installation
 install(
-    TARGETS SimUI google_tests catch2_tests
+    TARGETS google_tests catch2_tests
     RUNTIME_DEPENDENCIES
         PRE_EXCLUDE_REGEXES
             "api-ms-.*"

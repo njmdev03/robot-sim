@@ -5,7 +5,6 @@ add_library(
     # STATIC
     src/differential.cpp
     src/holonomic.cpp
-    src/simulator.cpp
 )
 
 add_library(Simulator::Simulator ALIAS Simulator)
