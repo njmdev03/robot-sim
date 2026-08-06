@@ -1,36 +1,52 @@
-#include "InputManager.hpp"
+#include "InputManagement.hpp"
+#include <array>
 
-void InputManager::update_input(Input input, bool pressed) {
-    size_t i = to_index(input);
+void InputManager::bindInput(InputID i, Action a) {
+    inputMapping[i].action = a;
+}
 
-    bool* arr_input = &inputs[i];
+void InputManager::unbindInput(InputID i) {
+    inputMapping.erase(i);
+}
 
-    if (*arr_input != pressed) {
-        if (pressed) {
-            justPressed[i] = true;
-        } else {
-            justReleased[i] = true;
-        }
+Action InputManager::getAction(InputID i) {
+    return inputMapping[i].action;
+}
+
+void InputManager::setInput(InputID i, bool state) {
+    inputMapping[i].current = state;
+}
+
+void InputManager::process() {
+    // Roll previous inputs
+    for (auto& actionState: actionStates) {
+        actionState.previous = actionState.current;
     }
-    
-    *arr_input = pressed;
-}
 
-bool InputManager::is_pressed(Input input) {
-    return inputs[to_index(input)];
-}
+    // Determine new state space
+    // This allows multiple inputs to simultaneously control one action
+    // In this case, any input being pressed will result in the bound action also being pressed
+    // Similarly, and action will only be released when all bound inputs are released
+    std::array<bool, Action::COUNT> newStates;
 
-bool InputManager::is_just_pressed(Input input) {
-    return justPressed[to_index(input)];
-}
-
-bool InputManager::is_just_released(Input input) {
-    return justReleased[to_index(input)];
-}
-
-void InputManager::reset_just_inputs() {
-    for (int i = 0; i < to_index(Input::Count); ++i) {
-        justPressed[i] = false;
-        justReleased[i] = false;
+    for (auto& [id, input]: inputMapping) {
+        // Can't believe I got to use boolean algebra
+        newStates[input.action] = newStates[input.action] || input.current;
     }
+
+    for (int i = 0; i < Action::COUNT; ++i) {
+        actionStates[i].current = newStates[i];
+    }
+}
+
+bool InputManager::isPressed(Action a) {
+    return actionStates[a].current;
+}
+
+bool InputManager::isJustPressed(Action a) {
+    return actionStates[a].current && !actionStates[a].previous;
+}
+
+bool InputManager::isJustReleased(Action a) {
+    return !actionStates[a].current && actionStates[a].previous;
 }

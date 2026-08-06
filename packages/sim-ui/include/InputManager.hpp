@@ -1,9 +1,12 @@
-#pragma once
+# pragma once
 
+#include <array>
 #include <cstddef>
+#include <cstdint>
+#include <unordered_map>
 
-enum class Input {
-    Forward,
+enum Action {
+    Forward = 0,
     Back,
     Left,
     Right,
@@ -22,25 +25,36 @@ enum class Input {
     CycleChassisNext,
     CycleChassisPrevious,
 
-    Count
+    COUNT
 };
 
-constexpr size_t to_index(Input input) {
-    return static_cast<size_t>(input);
-}
+struct ActionState {
+    bool previous = false;
+    bool current = false;
+};
 
-class InputManager {
-private:
-    bool inputs[to_index(Input::Count)];
-    bool justPressed[to_index(Input::Count)];
-    bool justReleased[to_index(Input::Count)];
+typedef uint32_t InputID;
 
-public:
-    void update_input(Input input, bool pressed);
+struct Input {
+    Action action;
 
-    bool is_pressed(Input input);
-    bool is_just_pressed(Input input);
-    bool is_just_released(Input input);
+    bool previous = false;
+    bool current = false;
+};
 
-    void reset_just_inputs();
+struct InputManager {
+    void bindInput(InputID i, Action a);
+    void unbindInput(InputID i);
+    Action getAction(InputID i);
+
+    void setInput(InputID i, bool state);
+
+    void process();
+
+    bool isPressed(Action a);
+    bool isJustPressed(Action a);
+    bool isJustReleased(Action a);
+
+    std::unordered_map<InputID, Input> inputMapping;
+    std::array<ActionState, Action::COUNT> actionStates;
 };
