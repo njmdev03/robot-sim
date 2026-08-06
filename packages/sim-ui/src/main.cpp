@@ -1,6 +1,7 @@
 // #include "SDL3/SDL_events.h"
 #include <SDL3/SDL_events.h>
 // #include "SDL3/SDL_pixels.h"
+#include "SDL3/SDL_init.h"
 #include "SDL3/SDL_rect.h"
 // #include "SDL3/SDL_stdinc.h"
 #include "SDL3/SDL_timer.h"
@@ -17,7 +18,7 @@
 
 int main() {
     // Setup SDL
-    if (!SDL_Init(SDL_INIT_VIDEO)) {
+    if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMEPAD)) {
         SDL_Log("Couldn't create window and renderer: %s\n", SDL_GetError());
         return SDL_APP_FAILURE;
     }
