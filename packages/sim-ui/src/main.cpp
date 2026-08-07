@@ -16,6 +16,27 @@
 #include <Utils.hpp>
 #include <iterator>
 
+// enum Action {
+    //     Forward = 0,
+    //     Back,
+    //     Left,
+    //     Right,
+
+    //     StrafeLeft,
+    //     StrafeRight,
+
+    //     LeftForward,
+    //     LeftBack,
+    //     RightForward,
+    //     RightBack,
+
+    //     CycleModeNext,
+    //     CycleModePrevious,
+
+    //     CycleChassisNext,
+    //     CycleChassisPrevious,
+    // };
+
 int main() {
     // Setup SDL
     if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMEPAD)) {
@@ -50,8 +71,8 @@ int main() {
     // DebugOverlay db = DebugOverlay();
 
     // Setup input processing
-    InputManager im = InputManager();
-    SDLInputManager sdl_im = SDLInputManager();
+    // InputManager im = InputManager();
+    // SDLInputManager sdl_im = SDLInputManager();
 
     // Create Simulator
     HolonomicChassis hChassis = {};
@@ -114,23 +135,23 @@ int main() {
             if (event.type == SDL_EVENT_QUIT)
                 running = false;
 
-            sdl_im.process_event(&event);
+            // sdl_im.process_event(&event);
         }
 
-        // Push state from SDL inputs to input manager
-        for (int i = 0; i < to_index(Input::Count); ++i) {
-            Input input = static_cast<Input>(i);
-            im.update_input(input, sdl_im.is_pressed(input));
-        }
+        // // Push state from SDL inputs to input manager
+        // for (int i = 0; i < to_index(Input::Count); ++i) {
+        //     Input input = static_cast<Input>(i);
+        //     im.update_input(input, sdl_im.is_pressed(input));
+        // }
 
-        // Process inputs
-        if (im.is_just_pressed(Input::CycleChassisNext)) {
-            currentChassisIndex++;
-        }
+        // // Process inputs
+        // if (im.is_just_pressed(Input::CycleChassisNext)) {
+        //     currentChassisIndex++;
+        // }
 
-        if (im.is_just_pressed(Input::CycleChassisPrevious)) {
-            currentChassisIndex--;
-        }
+        // if (im.is_just_pressed(Input::CycleChassisPrevious)) {
+        //     currentChassisIndex--;
+        // }
 
         // if (currentChassisIndex < 0 || currentChassisIndex > std::size(chassis)) {
         //     currentChassisIndex %= std::size(chassis);
@@ -154,7 +175,7 @@ int main() {
         // }
 
         // Finish handleing inputs
-        im.reset_just_inputs();
+        // im.reset_just_inputs();
 
         // Clear render buffer
         SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);

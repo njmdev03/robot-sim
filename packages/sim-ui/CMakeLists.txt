@@ -23,7 +23,6 @@ find_package(SDL3_ttf CONFIG REQUIRED)
 add_executable(
     SimUI
     src/main.cpp
-    src/InputManager.cpp
     src/SDLInput.cpp
     src/Graphics.cpp
 )
@@ -39,6 +38,25 @@ target_link_libraries(
     PUBLIC
         Simulator::Simulator
     PRIVATE
+        SDL3::SDL3
+        SDL3_ttf::SDL3_ttf
+)
+
+add_library(SimUILib
+    src/SDLInput.cpp
+    src/Graphics.cpp
+)
+
+target_include_directories(
+    SimUILib
+    PUBLIC
+    include
+)
+
+target_link_libraries(
+    SimUILib
+    PUBLIC
+        Simulator::Simulator
         SDL3::SDL3
         SDL3_ttf::SDL3_ttf
 )
@@ -59,9 +77,16 @@ add_custom_command(
 enable_testing()
 
 # Catch2 version
-add_executable(catch2_tests tests/catch2_test.cpp)
+add_executable(catch2_tests
+    # tests/catch2_test.cpp
+    tests/InputManagerTest.cpp
+    tests/SDLInputTest.cpp
+    # src/InputManager.cpp
+)
 
-target_link_libraries(catch2_tests PRIVATE Catch2::Catch2WithMain)
+# target_include_directories(catch2_tests PUBLIC include)
+
+target_link_libraries(catch2_tests PRIVATE Catch2::Catch2WithMain SimUILib)
 
 # Optionally statically link against libraries
 # Used to avoid dependencies on clang std lib dlls
@@ -70,18 +95,20 @@ target_link_options(catch2_tests PRIVATE -static)
 catch_discover_tests(catch2_tests)
 
 # Google Test version
-add_executable(google_tests tests/google_test.cpp)
-target_link_libraries(google_tests GTest::gtest_main)
+# add_executable(google_tests tests/google_test.cpp)
+# target_link_libraries(google_tests GTest::gtest_main)
 
-# Optionally statically link against libraries
-# Used to avoid dependencies on clang std lib dlls
-target_link_options(google_tests PRIVATE -static)
+# # Optionally statically link against libraries
+# # Used to avoid dependencies on clang std lib dlls
+# target_link_options(google_tests PRIVATE -static)
 
-gtest_discover_tests(google_tests)
+# gtest_discover_tests(google_tests)
 
 # Setup tests installation
 install(
-    TARGETS google_tests catch2_tests
+    TARGETS
+        # google_tests
+        catch2_tests
     RUNTIME_DEPENDENCIES
         PRE_EXCLUDE_REGEXES
             "api-ms-.*"

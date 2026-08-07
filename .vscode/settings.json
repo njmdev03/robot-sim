@@ -1,6 +1,4 @@
 {
-    "clangd.arguments": [
-        "--compile-commands-dir=${workspaceFolder}/out/build/"
-    ],
-    "cmake.mergedCompileCommands": "${workspaceFolder}/out/build/compile_commands.json",
+  "clangd.arguments": ["--compile-commands-dir=${workspaceFolder}/out/build/"],
+  "cmake.mergedCompileCommands": "${workspaceFolder}/out/build/compile_commands.json",
 }
